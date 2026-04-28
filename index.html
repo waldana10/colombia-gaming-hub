@@ -1,0 +1,3244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5">
+<title>Colombia Gaming Hub // Juegos PS4, PS5 & Membresías PlayStation</title>
+<meta name="description" content="Tienda digital cyberpunk de juegos PS4, PS5 y membresías PlayStation en Colombia. Entrega en 20 minutos. Nequi, Daviplata, Bre-B.">
+<meta name="theme-color" content="#0a0a0f">
+<meta property="og:title" content="Colombia Gaming Hub">
+<meta property="og:description" content="Juegos digitales PS4/PS5 y membresías PlayStation. Entrega 20 min. Bogotá, Colombia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&family=Audiowide&display=swap" rel="stylesheet">
+<style>
+/* ============================================
+   CYBERPUNK GAMING HUB - DESIGN SYSTEM
+   ============================================ */
+:root {
+  --bg-void: #050508;
+  --bg-deep: #0a0a14;
+  --bg-card: rgba(15, 15, 25, 0.6);
+  --bg-glass: rgba(20, 20, 35, 0.4);
+
+  --orange: #ff8c1a;
+  --orange-bright: #ffa033;
+  --orange-glow: #ff6600;
+  --orange-soft: rgba(255, 140, 26, 0.15);
+
+  --cyan: #00f0ff;
+  --cyan-glow: #00d4ff;
+  --magenta: #ff00aa;
+  --purple: #9d4edd;
+
+  --white: #ffffff;
+  --gray-1: #c8c8d4;
+  --gray-2: #888899;
+  --gray-3: #555566;
+  --gray-4: #2a2a3a;
+
+  --border-soft: rgba(255, 140, 26, 0.15);
+  --border-mid: rgba(255, 140, 26, 0.35);
+  --border-bright: rgba(255, 140, 26, 0.6);
+
+  --font-display: 'Orbitron', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+  --font-body: 'Rajdhani', sans-serif;
+  --font-logo: 'Audiowide', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+body {
+  background: var(--bg-void);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-weight: 400;
+  overflow-x: hidden;
+  position: relative;
+  cursor: default;
+  min-height: 100vh;
+}
+
+/* ============================================
+   ANIMATED BACKGROUND
+   ============================================ */
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(255, 140, 26, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 140, 26, 0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 80%);
+  pointer-events: none;
+}
+
+.bg-aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bg-aurora::before, .bg-aurora::after {
+  content: '';
+  position: absolute;
+  width: 60vw;
+  height: 60vw;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.35;
+}
+
+.bg-aurora::before {
+  background: radial-gradient(circle, var(--orange-glow), transparent 70%);
+  top: -20vw;
+  left: -10vw;
+  animation: float-aurora 20s ease-in-out infinite;
+}
+
+.bg-aurora::after {
+  background: radial-gradient(circle, var(--cyan), transparent 70%);
+  bottom: -20vw;
+  right: -10vw;
+  animation: float-aurora 25s ease-in-out infinite reverse;
+  opacity: 0.2;
+}
+
+@keyframes float-aurora {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(5vw, -5vw) scale(1.1); }
+  66% { transform: translate(-5vw, 5vw) scale(0.9); }
+}
+
+.bg-scanlines {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0,
+    transparent 2px,
+    rgba(0,0,0,0.06) 3px,
+    rgba(0,0,0,0.06) 4px
+  );
+  mix-blend-mode: multiply;
+}
+
+.bg-noise {
+  position: fixed;
+  inset: 0;
+  z-index: 9997;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+/* Floating particles */
+.particles {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: var(--orange);
+  border-radius: 50%;
+  box-shadow: 0 0 6px var(--orange);
+  animation: rise linear infinite;
+  bottom: -20px;
+}
+
+@keyframes rise {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-110vh) translateX(50px); opacity: 0; }
+}
+
+/* ============================================
+   LOADING SCREEN
+   ============================================ */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: var(--bg-void);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 30px;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.loader.done { opacity: 0; visibility: hidden; }
+
+.loader-logo {
+  width: 110px; height: 110px;
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loader-logo::before, .loader-logo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: var(--orange);
+  border-right-color: var(--orange);
+  animation: spin 1.2s linear infinite;
+}
+
+.loader-logo::after {
+  border-top-color: var(--cyan);
+  border-right-color: transparent;
+  border-bottom-color: var(--cyan);
+  animation: spin 1.8s linear infinite reverse;
+  inset: 8px;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.loader-inner {
+  width: 60px; height: 60px;
+  background: transparent;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 30px rgba(255, 140, 26, 0.6);
+}
+
+.loader-inner img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+.loader-text {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: var(--orange);
+  text-transform: uppercase;
+}
+
+.loader-bar {
+  width: 200px;
+  height: 2px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.loader-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--orange), var(--cyan));
+  width: 0%;
+  animation: load 1.8s ease forwards;
+  box-shadow: 0 0 10px var(--orange);
+}
+
+@keyframes load { to { width: 100%; } }
+
+/* ============================================
+   NAV
+   ============================================ */
+nav {
+  position: fixed;
+  top: 16px; left: 16px; right: 16px;
+  z-index: 1000;
+  background: rgba(10, 10, 20, 0.7);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  height: 64px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.05);
+  transition: all 0.3s;
+}
+
+nav.scrolled {
+  border-color: var(--border-mid);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6), 0 0 30px rgba(255,140,26,0.1);
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--white);
+}
+
+.nav-logo-circle {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--bg-void);
+  border: 2px solid var(--orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-logo);
+  font-weight: 900;
+  font-size: 17px;
+  color: var(--orange);
+  position: relative;
+  box-shadow: 0 0 15px rgba(255,140,26,0.4), inset 0 0 10px rgba(255,140,26,0.1);
+  transition: all 0.3s;
+}
+
+.nav-logo-circle img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.nav-logo:hover .nav-logo-circle {
+  box-shadow: 0 0 25px rgba(255,140,26,0.7), inset 0 0 15px rgba(255,140,26,0.2);
+  transform: rotate(360deg);
+}
+
+.nav-brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--white);
+  letter-spacing: 2px;
+  line-height: 1.1;
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-brand .accent {
+  color: var(--orange);
+  font-size: 10px;
+  letter-spacing: 4px;
+  font-weight: 400;
+}
+
+.nav-links {
+  display: flex;
+  gap: 4px;
+  list-style: none;
+  align-items: center;
+}
+
+.nav-links a {
+  color: var(--gray-1);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  position: relative;
+}
+
+.nav-links a:hover {
+  color: var(--orange);
+  background: var(--orange-soft);
+  text-shadow: 0 0 10px rgba(255,140,26,0.5);
+}
+
+.nav-cta {
+  background: linear-gradient(135deg, var(--orange), var(--orange-glow)) !important;
+  color: var(--bg-void) !important;
+  font-weight: 700 !important;
+  padding: 10px 18px !important;
+  box-shadow: 0 4px 20px rgba(255,140,26,0.4);
+  text-shadow: none !important;
+}
+
+.nav-cta:hover {
+  background: linear-gradient(135deg, var(--orange-bright), var(--orange)) !important;
+  box-shadow: 0 6px 30px rgba(255,140,26,0.6) !important;
+  transform: translateY(-1px);
+}
+
+.nav-burger {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--orange);
+  font-size: 24px;
+  cursor: pointer;
+  padding: 8px;
+}
+
+/* ============================================
+   PROMO BAR (top)
+   ============================================ */
+.promo-bar {
+  position: relative;
+  z-index: 100;
+  background: linear-gradient(90deg, var(--orange-glow), var(--orange), var(--cyan), var(--orange));
+  background-size: 200% 100%;
+  animation: gradient-shift 8s linear infinite;
+  padding: 8px 16px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--bg-void);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-top: 92px;
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.promo-bar span {
+  display: inline-block;
+  margin: 0 12px;
+}
+
+/* ============================================
+   HERO
+   ============================================ */
+.hero {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 60px 20px 40px;
+  overflow: hidden;
+}
+
+.hero-content {
+  max-width: 1300px;
+  margin: 0 auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 140, 26, 0.08);
+  border: 1px solid var(--border-mid);
+  padding: 8px 16px;
+  border-radius: 100px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--orange);
+  text-transform: uppercase;
+  margin-bottom: 28px;
+  backdrop-filter: blur(10px);
+  animation: hero-fade-in 0.8s ease 0.2s both;
+}
+
+.hero-tag::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 0 10px var(--orange);
+  animation: pulse-dot 1.5s infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(40px, 7vw, 88px);
+  line-height: 0.95;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  animation: hero-fade-in 0.8s ease 0.4s both;
+}
+
+.hero h1 .glitch {
+  display: block;
+  color: var(--orange);
+  position: relative;
+  text-shadow:
+    0 0 20px rgba(255,140,26,0.6),
+    0 0 40px rgba(255,140,26,0.3);
+}
+
+.hero h1 .glitch::before, .hero h1 .glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  opacity: 0.7;
+}
+
+.hero h1 .glitch::before {
+  color: var(--cyan);
+  animation: glitch-1 3s infinite;
+  clip-path: inset(20% 0 60% 0);
+}
+
+.hero h1 .glitch::after {
+  color: var(--magenta);
+  animation: glitch-2 3.5s infinite;
+  clip-path: inset(60% 0 20% 0);
+}
+
+@keyframes glitch-1 {
+  0%, 95%, 100% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+}
+
+@keyframes glitch-2 {
+  0%, 95%, 100% { transform: translate(0); }
+  25% { transform: translate(2px, 0); }
+  50% { transform: translate(-2px, 0); }
+  75% { transform: translate(0, 2px); }
+}
+
+@keyframes hero-fade-in {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-subtitle {
+  font-size: 17px;
+  color: var(--gray-1);
+  line-height: 1.6;
+  margin-bottom: 36px;
+  max-width: 520px;
+  animation: hero-fade-in 0.8s ease 0.6s both;
+}
+
+.hero-subtitle strong {
+  color: var(--orange);
+  font-weight: 600;
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 36px;
+  animation: hero-fade-in 0.8s ease 0.8s both;
+}
+
+.stat-card {
+  background: var(--bg-glass);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 14px 10px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,140,26,0.1), transparent);
+  transition: left 0.6s;
+}
+
+.stat-card:hover::before { left: 100%; }
+.stat-card:hover { border-color: var(--border-mid); transform: translateY(-2px); }
+
+.stat-num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 28px;
+  color: var(--orange);
+  line-height: 1;
+  text-shadow: 0 0 15px rgba(255,140,26,0.5);
+}
+
+.stat-num small { font-size: 13px; opacity: 0.8; }
+
+.stat-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--gray-1);
+  margin-top: 6px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  animation: hero-fade-in 0.8s ease 1s both;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 16px 28px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: all 0.3s;
+  cursor: pointer;
+  border: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--orange), var(--orange-glow));
+  color: var(--bg-void);
+  box-shadow: 0 4px 25px rgba(255,140,26,0.4), inset 0 1px 0 rgba(255,255,255,0.2);
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--orange-bright), var(--orange));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.btn-primary:hover::before { opacity: 1; }
+.btn-primary:hover {
+  box-shadow: 0 6px 35px rgba(255,140,26,0.6), inset 0 1px 0 rgba(255,255,255,0.3);
+  transform: translateY(-2px);
+}
+
+.btn-primary span { position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; }
+
+.btn-secondary {
+  background: var(--bg-glass);
+  color: var(--white);
+  border: 1px solid var(--border-mid);
+  backdrop-filter: blur(10px);
+}
+
+.btn-secondary:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+  background: var(--orange-soft);
+  box-shadow: 0 0 25px rgba(255,140,26,0.3);
+}
+
+/* ============================================
+   HERO VISUAL — HOLOGRAPHIC CARDS
+   ============================================ */
+.hero-visual {
+  position: relative;
+  height: 540px;
+  animation: hero-fade-in 1s ease 0.5s both;
+}
+
+.holo-card {
+  position: absolute;
+  width: 280px;
+  background: rgba(15, 15, 25, 0.6);
+  border: 1px solid var(--border-mid);
+  border-radius: 16px;
+  padding: 18px;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.holo-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,140,26,0.1), transparent 50%);
+  pointer-events: none;
+}
+
+.holo-card-1 {
+  top: 20px; left: 0;
+  transform: rotate(-6deg);
+  animation: float-card 6s ease-in-out infinite;
+}
+
+.holo-card-2 {
+  top: 100px; right: 0;
+  transform: rotate(4deg);
+  z-index: 2;
+  animation: float-card 7s ease-in-out infinite 0.5s;
+}
+
+.holo-card-3 {
+  bottom: 20px; left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  z-index: 3;
+  animation: float-card 8s ease-in-out infinite 1s;
+}
+
+@keyframes float-card {
+  0%, 100% { transform: var(--rot, rotate(-6deg)) translateY(0); }
+  50% { transform: var(--rot, rotate(-6deg)) translateY(-15px); }
+}
+
+.holo-card-1 { --rot: rotate(-6deg); }
+.holo-card-2 { --rot: rotate(4deg); }
+.holo-card-3 { --rot: translateX(-50%) rotate(-2deg); }
+
+.holo-card:hover {
+  border-color: var(--orange);
+  box-shadow: 0 20px 60px rgba(255,140,26,0.3);
+  z-index: 10;
+}
+
+.holo-img {
+  width: 100%;
+  height: 200px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 64px;
+  margin-bottom: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.holo-img-1 { background: linear-gradient(135deg, #2d1b69, #4527a0); }
+.holo-img-2 { background: linear-gradient(135deg, #b71c1c, #f4511e); }
+.holo-img-3 { background: linear-gradient(135deg, #006064, #0097a7); }
+
+.holo-img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 60%, rgba(0,0,0,0.6));
+}
+
+.holo-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.holo-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--orange);
+  color: var(--bg-void);
+  font-weight: 700;
+}
+
+.holo-tag.cyan { background: var(--cyan); color: var(--bg-void); }
+.holo-tag.purple { background: var(--purple); color: var(--white); }
+
+.holo-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--white);
+  margin-bottom: 4px;
+  letter-spacing: 0.5px;
+}
+
+.holo-price {
+  font-family: var(--font-mono);
+  color: var(--orange);
+  font-size: 20px;
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba(255,140,26,0.5);
+}
+
+/* Corner decorations */
+.holo-corner {
+  position: absolute;
+  width: 18px; height: 18px;
+  border: 2px solid var(--orange);
+}
+.holo-corner.tl { top: 6px; left: 6px; border-right: none; border-bottom: none; }
+.holo-corner.tr { top: 6px; right: 6px; border-left: none; border-bottom: none; }
+.holo-corner.bl { bottom: 6px; left: 6px; border-right: none; border-top: none; }
+.holo-corner.br { bottom: 6px; right: 6px; border-left: none; border-top: none; }
+
+/* ============================================
+   MARQUEE TRUST BAR
+   ============================================ */
+.marquee {
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(180deg, transparent, rgba(255,140,26,0.05));
+  border-top: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-soft);
+  padding: 18px 0;
+  overflow: hidden;
+  margin: 40px 0;
+}
+
+.marquee-inner {
+  display: flex;
+  gap: 40px;
+  animation: scroll-x 30s linear infinite;
+  width: max-content;
+  padding: 0 20px;
+}
+
+@keyframes scroll-x {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.marquee-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--gray-1);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.marquee-item span:first-child {
+  color: var(--orange);
+  font-size: 16px;
+  text-shadow: 0 0 10px rgba(255,140,26,0.5);
+}
+
+.marquee-divider {
+  color: var(--orange);
+  opacity: 0.5;
+  font-size: 18px;
+}
+
+/* ============================================
+   SECTION HEADERS
+   ============================================ */
+section { position: relative; z-index: 2; }
+
+.section-wrap {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 80px 20px;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 56px;
+  position: relative;
+}
+
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.section-tag::before, .section-tag::after {
+  content: '';
+  width: 30px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--orange));
+}
+.section-tag::after {
+  background: linear-gradient(90deg, var(--orange), transparent);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(32px, 5vw, 56px);
+  text-transform: uppercase;
+  letter-spacing: -0.5px;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.section-title span {
+  color: var(--orange);
+  text-shadow: 0 0 20px rgba(255,140,26,0.5);
+}
+
+.section-subtitle {
+  font-size: 16px;
+  color: var(--gray-1);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ============================================
+   COUNTDOWN OFFER BANNER
+   ============================================ */
+.countdown-banner {
+  background: linear-gradient(135deg, rgba(255,140,26,0.15), rgba(0,240,255,0.05));
+  border: 1px solid var(--border-mid);
+  border-radius: 20px;
+  padding: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 48px;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(15px);
+}
+
+.countdown-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at top right, rgba(255,140,26,0.2), transparent 50%);
+}
+
+.countdown-info { position: relative; z-index: 1; }
+
+.countdown-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--cyan);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.countdown-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 24px;
+  text-transform: uppercase;
+}
+
+.countdown-title span { color: var(--orange); }
+
+.countdown-timer {
+  display: flex;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.timer-block {
+  background: rgba(0,0,0,0.6);
+  border: 1px solid var(--border-mid);
+  border-radius: 10px;
+  padding: 12px 16px;
+  text-align: center;
+  min-width: 64px;
+  backdrop-filter: blur(10px);
+}
+
+.timer-num {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 26px;
+  color: var(--orange);
+  line-height: 1;
+  text-shadow: 0 0 10px rgba(255,140,26,0.5);
+}
+
+.timer-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--gray-1);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+
+/* ============================================
+   CATALOG / PRODUCTS
+   ============================================ */
+.filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+  align-items: center;
+  background: var(--bg-glass);
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border-soft);
+  backdrop-filter: blur(10px);
+}
+
+.filter-btn {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 9px 16px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--gray-1);
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.filter-btn:hover {
+  color: var(--orange);
+  background: var(--orange-soft);
+}
+
+.filter-btn.active {
+  background: linear-gradient(135deg, var(--orange), var(--orange-glow));
+  color: var(--bg-void);
+  box-shadow: 0 4px 15px rgba(255,140,26,0.4);
+}
+
+.filter-icon { font-size: 14px; }
+
+.search-box {
+  margin-left: auto;
+  position: relative;
+  flex: 1;
+  max-width: 280px;
+  min-width: 200px;
+}
+
+.search-input {
+  background: rgba(0,0,0,0.4);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 10px 16px 10px 38px;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 14px;
+  width: 100%;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.search-input:focus {
+  border-color: var(--orange);
+  box-shadow: 0 0 15px rgba(255,140,26,0.2);
+}
+
+.search-input::placeholder { color: var(--gray-3); }
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--orange);
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.product-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--gray-1);
+  margin-bottom: 16px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.product-count span { color: var(--orange); font-weight: 700; }
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.product-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+}
+
+.product-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--orange), transparent 50%, var(--cyan));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 30px rgba(255,140,26,0.15);
+}
+
+.product-card:hover::before { opacity: 1; }
+
+.product-img-wrap {
+  height: 200px;
+  position: relative;
+  overflow: hidden;
+}
+
+.product-img {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.5s;
+}
+
+.product-card:hover .product-img { transform: scale(1.08); }
+
+.product-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 30%, rgba(5,5,8,0.95) 100%);
+}
+
+.product-badges {
+  position: absolute;
+  top: 12px; left: 12px;
+  display: flex;
+  gap: 6px;
+  z-index: 2;
+  flex-wrap: wrap;
+}
+
+.badge {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 4px;
+  backdrop-filter: blur(10px);
+  border: 1px solid;
+}
+
+.badge-ps5 { background: rgba(0, 112, 204, 0.85); color: white; border-color: rgba(0,180,255,0.4); }
+.badge-ps4 { background: rgba(0, 55, 145, 0.85); color: white; border-color: rgba(0,120,255,0.4); }
+.badge-primary { background: rgba(255, 140, 26, 0.9); color: var(--bg-void); border-color: var(--orange-bright); }
+.badge-secondary { background: rgba(40, 40, 55, 0.9); color: var(--gray-1); border-color: var(--gray-3); }
+.badge-membresia { background: rgba(157, 78, 221, 0.85); color: white; border-color: rgba(190,120,255,0.4); }
+.badge-hot {
+  background: linear-gradient(135deg, #ff0033, #cc0022);
+  color: white;
+  border-color: #ff3355;
+  animation: badge-pulse 2s infinite;
+}
+.badge-new {
+  background: linear-gradient(135deg, var(--cyan), #0099cc);
+  color: var(--bg-void);
+  border-color: var(--cyan);
+}
+
+@keyframes badge-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255,0,51,0.6); }
+  50% { box-shadow: 0 0 0 6px rgba(255,0,51,0); }
+}
+
+.product-info {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.product-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.3px;
+  line-height: 1.2;
+  color: var(--white);
+  margin-bottom: 2px;
+  text-transform: uppercase;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 38px;
+}
+
+.product-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--gray-1);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.product-condition {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--gray-2);
+  letter-spacing: 0.8px;
+  line-height: 1.35;
+  min-height: 28px;
+}
+
+.product-price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-soft);
+}
+
+.product-price {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 22px;
+  color: var(--orange);
+  letter-spacing: -0.5px;
+  text-shadow: 0 0 12px rgba(255,140,26,0.4);
+}
+
+.product-delivery {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--cyan);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn-buy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #25D366, #128c7e);
+  color: white;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 13px;
+  margin: 0 16px 16px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: all 0.3s;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(37,211,102,0.3);
+}
+
+.btn-buy:hover {
+  background: linear-gradient(135deg, #2eed73, #15a08f);
+  box-shadow: 0 6px 25px rgba(37,211,102,0.5);
+  transform: translateY(-1px);
+}
+
+.btn-buy svg { width: 16px; height: 16px; fill: currentColor; }
+
+.product-action-btn {
+  width: calc(100% - 32px);
+  margin: 0 16px 16px;
+}
+
+.variant-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.variant-modal.open { display: flex; }
+
+.variant-modal-card {
+  width: min(92vw, 520px);
+  background: rgba(12, 12, 22, 0.95);
+  border: 1px solid var(--border-mid);
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+  overflow: hidden;
+}
+
+.variant-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.variant-modal-title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.variant-close {
+  border: 1px solid var(--border-mid);
+  background: transparent;
+  color: var(--gray-1);
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+}
+
+.variant-modal-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.variant-image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--border-soft);
+  background: rgba(0,0,0,0.35);
+}
+
+.variant-select {
+  width: 100%;
+  background: rgba(0,0,0,0.45);
+  color: var(--white);
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  padding: 11px 12px;
+  font-family: var(--font-body);
+  font-size: 15px;
+}
+
+.variant-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--gray-1);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.variant-price {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--orange);
+  text-shadow: 0 0 12px rgba(255,140,26,0.45);
+}
+
+.empty-state {
+  grid-column: 1/-1;
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--gray-1);
+}
+
+.empty-state-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+  opacity: 0.5;
+}
+
+.empty-state-text {
+  font-family: var(--font-display);
+  font-size: 16px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ============================================
+   FEATURES / WHY US
+   ============================================ */
+.features-section {
+  background: linear-gradient(180deg, transparent, rgba(255,140,26,0.03), transparent);
+  position: relative;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.feature-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 28px 24px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s;
+  backdrop-filter: blur(10px);
+}
+
+.feature-card:hover {
+  border-color: var(--border-mid);
+  transform: translateY(-4px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+}
+
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--orange), transparent);
+}
+
+.feature-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--orange-soft), transparent);
+  border: 1px solid var(--border-mid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  font-size: 26px;
+  color: var(--orange);
+}
+
+.feature-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 17px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+  color: var(--white);
+}
+
+.feature-text {
+  font-size: 14px;
+  color: var(--gray-1);
+  line-height: 1.6;
+}
+
+/* ============================================
+   HOW IT WORKS - PROCESS TIMELINE
+   ============================================ */
+.how-section { position: relative; }
+
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  position: relative;
+  margin-top: 48px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 38px;
+  left: 8%;
+  right: 8%;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--orange) 0 8px, transparent 8px 16px);
+  opacity: 0.5;
+}
+
+.step {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.step-num {
+  width: 76px; height: 76px;
+  border-radius: 50%;
+  background: var(--bg-deep);
+  border: 2px solid var(--orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 28px;
+  color: var(--orange);
+  position: relative;
+  box-shadow: 0 0 25px rgba(255,140,26,0.3);
+}
+
+.step-num::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border: 1px solid var(--orange);
+  border-radius: 50%;
+  opacity: 0.3;
+  animation: ring-pulse 3s infinite;
+}
+
+@keyframes ring-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.3; }
+  50% { transform: scale(1.15); opacity: 0; }
+}
+
+.step-icon {
+  font-size: 28px;
+  color: var(--orange);
+}
+
+.step-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.step-desc {
+  font-size: 14px;
+  color: var(--gray-1);
+  line-height: 1.5;
+}
+
+/* ============================================
+   PAYMENTS
+   ============================================ */
+.payments-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.payment-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 28px 20px;
+  text-align: center;
+  transition: all 0.3s;
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+.payment-card::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: conic-gradient(from 0deg, transparent, var(--orange-soft), transparent 30%);
+  animation: rotate-bg 8s linear infinite;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.payment-card:hover::before { opacity: 1; }
+.payment-card:hover {
+  border-color: var(--border-mid);
+  transform: translateY(-3px);
+}
+
+@keyframes rotate-bg { to { transform: rotate(360deg); } }
+
+.payment-card > * { position: relative; z-index: 1; }
+
+.payment-icon {
+  width: 64px; height: 64px;
+  margin: 0 auto 14px;
+  border-radius: 16px;
+  background: var(--bg-deep);
+  border: 1px solid var(--border-mid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+}
+
+.payment-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.payment-desc {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--gray-1);
+  margin-top: 6px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ============================================
+   TESTIMONIALS - WHATSAPP STYLE
+   ============================================ */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.testimonial-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 18px;
+  padding: 24px;
+  backdrop-filter: blur(10px);
+  position: relative;
+  transition: all 0.3s;
+}
+
+.testimonial-card:hover {
+  border-color: var(--border-mid);
+  transform: translateY(-3px);
+}
+
+.test-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.test-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--bg-void);
+  flex-shrink: 0;
+}
+
+.test-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--white);
+}
+
+.test-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--gray-2);
+  letter-spacing: 0.5px;
+}
+
+.test-stars {
+  color: var(--orange);
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin-top: 2px;
+}
+
+.test-bubble {
+  background: rgba(37,211,102,0.08);
+  border: 1px solid rgba(37,211,102,0.15);
+  border-radius: 12px 12px 12px 4px;
+  padding: 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--gray-1);
+  position: relative;
+}
+
+.test-bubble::before {
+  content: '✓✓';
+  position: absolute;
+  bottom: 6px;
+  right: 10px;
+  font-size: 10px;
+  color: #25D366;
+  letter-spacing: -2px;
+}
+
+/* ============================================
+   GUARANTEE
+   ============================================ */
+.guarantee-section { background: linear-gradient(180deg, transparent, rgba(0,240,255,0.02), transparent); }
+
+.guarantee-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.guarantee-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 28px 22px;
+  position: relative;
+  border-left: 3px solid var(--orange);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s;
+}
+
+.guarantee-card:hover {
+  border-color: var(--border-mid);
+  border-left-color: var(--orange);
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.4), -3px 0 20px rgba(255,140,26,0.2);
+}
+
+.guarantee-icon {
+  font-size: 32px;
+  margin-bottom: 14px;
+  display: inline-block;
+}
+
+.guarantee-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+  color: var(--white);
+}
+
+.guarantee-text {
+  font-size: 14px;
+  color: var(--gray-1);
+  line-height: 1.6;
+}
+
+/* ============================================
+   FAQ
+   ============================================ */
+.faq-section {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faq-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: all 0.3s;
+  backdrop-filter: blur(10px);
+}
+
+.faq-item:hover { border-color: var(--border-mid); }
+.faq-item.open {
+  border-color: var(--border-bright);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+}
+
+.faq-question {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  letter-spacing: 0.3px;
+  color: var(--white);
+  transition: color 0.2s;
+  user-select: none;
+}
+
+.faq-item.open .faq-question { color: var(--orange); }
+
+.faq-arrow {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--bg-deep);
+  border: 1px solid var(--border-mid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--orange);
+  font-size: 18px;
+  transition: transform 0.3s;
+  flex-shrink: 0;
+}
+
+.faq-item.open .faq-arrow { transform: rotate(45deg); background: var(--orange); color: var(--bg-void); }
+
+.faq-answer {
+  font-size: 15px;
+  color: var(--gray-1);
+  line-height: 1.7;
+  padding: 0 24px;
+  max-height: 0;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.faq-item.open .faq-answer { padding: 0 24px 22px; max-height: 400px; }
+
+/* ============================================
+   CTA SECTION
+   ============================================ */
+.cta-section {
+  position: relative;
+  margin: 60px 20px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(255,140,26,0.15), rgba(157,78,221,0.05));
+  border: 1px solid var(--border-mid);
+  backdrop-filter: blur(15px);
+  max-width: 1260px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cta-inner {
+  padding: 60px 40px;
+  text-align: center;
+  position: relative;
+}
+
+.cta-inner::before, .cta-inner::after {
+  content: '';
+  position: absolute;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  filter: blur(80px);
+}
+
+.cta-inner::before {
+  background: var(--orange);
+  top: -150px; left: -100px;
+  opacity: 0.4;
+}
+
+.cta-inner::after {
+  background: var(--cyan);
+  bottom: -150px; right: -100px;
+  opacity: 0.2;
+}
+
+.cta-inner > * { position: relative; z-index: 1; }
+
+.cta-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(28px, 4vw, 44px);
+  text-transform: uppercase;
+  letter-spacing: -0.5px;
+  margin-bottom: 16px;
+  line-height: 1.1;
+}
+
+.cta-title span { color: var(--orange); }
+
+.cta-text {
+  color: var(--gray-1);
+  font-size: 17px;
+  max-width: 540px;
+  margin: 0 auto 32px;
+  line-height: 1.6;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer {
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(180deg, transparent, rgba(0,0,0,0.6));
+  border-top: 1px solid var(--border-soft);
+  padding: 60px 20px 32px;
+  margin-top: 60px;
+}
+
+.footer-inner {
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 48px;
+}
+
+.footer-brand p {
+  font-size: 14px;
+  color: var(--gray-1);
+  line-height: 1.7;
+  margin: 18px 0;
+  max-width: 320px;
+}
+
+.footer-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--orange);
+  margin-bottom: 18px;
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-links a {
+  color: var(--gray-1);
+  text-decoration: none;
+  font-size: 14px;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.footer-links a:hover { color: var(--orange); transform: translateX(4px); }
+
+.social-links {
+  display: flex;
+  gap: 10px;
+}
+
+.social-link {
+  width: 42px; height: 42px;
+  border-radius: 10px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  text-decoration: none;
+  color: var(--gray-1);
+  transition: all 0.3s;
+}
+
+.social-link:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+  background: var(--orange-soft);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(255,140,26,0.3);
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--border-soft);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer-copy {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--gray-2);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ============================================
+   FLOATING WHATSAPP
+   ============================================ */
+.wa-float {
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  z-index: 999;
+}
+
+.wa-btn {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #25D366, #128c7e);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 8px 30px rgba(37,211,102,0.5);
+  transition: all 0.3s;
+  position: relative;
+}
+
+.wa-btn::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 2px solid #25D366;
+  opacity: 0.5;
+  animation: ring-pulse 2s infinite;
+}
+
+.wa-btn:hover { transform: scale(1.1); }
+
+.wa-btn svg { width: 32px; height: 32px; fill: white; }
+
+/* ============================================
+   STICKY MOBILE BAR
+   ============================================ */
+.mobile-bar {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 998;
+  background: rgba(10,10,20,0.95);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border-mid);
+  padding: 12px 16px;
+  gap: 10px;
+  align-items: center;
+  box-shadow: 0 -4px 30px rgba(0,0,0,0.5);
+}
+
+.mobile-bar a {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: all 0.2s;
+}
+
+.mobile-bar-cat {
+  background: var(--bg-glass);
+  border: 1px solid var(--border-mid);
+  color: var(--orange);
+}
+
+.mobile-bar-wa {
+  background: linear-gradient(135deg, #25D366, #128c7e);
+  color: white;
+  box-shadow: 0 4px 15px rgba(37,211,102,0.4);
+}
+
+/* ============================================
+   SCROLL ANIMATIONS
+   ============================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================
+   MOBILE NAV DROPDOWN
+   ============================================ */
+.nav-mobile {
+  display: none;
+  position: fixed;
+  top: 96px;
+  left: 16px;
+  right: 16px;
+  z-index: 999;
+  background: rgba(10, 10, 20, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-mid);
+  border-radius: 16px;
+  padding: 12px;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+}
+
+.nav-mobile.open { display: flex; }
+
+.nav-mobile a {
+  color: var(--gray-1);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 12px 16px;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.nav-mobile a:hover {
+  background: var(--orange-soft);
+  color: var(--orange);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 1024px) {
+  .hero-content { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+  .hero-btns, .hero-tag { justify-content: center; margin-left: auto; margin-right: auto; }
+  .hero-subtitle { margin-left: auto; margin-right: auto; }
+  .hero-visual { max-width: 380px; margin: 0 auto; height: 480px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .timeline { grid-template-columns: repeat(2, 1fr); }
+  .timeline::before { display: none; }
+  .guarantee-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) {
+  .nav-links { display: none; }
+  .nav-burger { display: block; }
+  .promo-bar { font-size: 11px; padding: 6px 10px; }
+  .promo-bar span { margin: 0 6px; }
+  .hero { padding: 40px 16px; }
+  .hero-stats { grid-template-columns: repeat(2, 1fr); }
+  .hero-visual { display: none; }
+  .countdown-banner { flex-direction: column; align-items: stretch; text-align: center; padding: 24px; }
+  .countdown-timer { justify-content: center; }
+  .filters { flex-direction: column; align-items: stretch; }
+  .search-box { max-width: 100%; margin-left: 0; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .mobile-bar { display: flex; }
+  .wa-float { bottom: 80px; }
+  body { padding-bottom: 76px; }
+  .section-wrap { padding: 60px 16px; }
+}
+
+@media (max-width: 420px) {
+  .timeline { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .nav { padding: 0 12px; }
+  .nav-brand { font-size: 12px; }
+  .nav-brand .accent { font-size: 9px; letter-spacing: 3px; }
+  .hero h1 { font-size: 38px; }
+  .timer-block { padding: 10px 12px; min-width: 56px; }
+  .timer-num { font-size: 22px; }
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <div class="loader-logo">
+    <div class="loader-inner"><img src="./logo-cgh.png" alt="Colombia Gaming Hub"></div>
+  </div>
+  <div class="loader-text">Cargando sistema...</div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<!-- BACKGROUNDS -->
+<div class="bg-grid"></div>
+<div class="bg-aurora"></div>
+<div class="bg-noise"></div>
+<div class="bg-scanlines"></div>
+<div class="particles" id="particles"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-circle"><img src="./logo-cgh.png" alt="Colombia Gaming Hub"></div>
+    <div class="nav-brand">
+      <span>COLOMBIA GAMING HUB</span>
+      <span class="accent">// PSN STORE //</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="catalogo.html">Catálogo</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#pagos">Pagos</a></li>
+    <li><a href="#opiniones">Opiniones</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="https://wa.me/573028446420?text=Hola!%20Quiero%20comprar%20un%20juego%20🎮" target="_blank" class="nav-cta">▶ WhatsApp</a></li>
+  </ul>
+  <button class="nav-burger" id="navBurger" aria-label="Menu">☰</button>
+</nav>
+
+<div class="nav-mobile" id="navMobile">
+  <a href="catalogo.html">Catálogo</a>
+  <a href="#proceso">Proceso</a>
+  <a href="#pagos">Pagos</a>
+  <a href="#opiniones">Opiniones</a>
+  <a href="#faq">FAQ</a>
+  <a href="https://wa.me/573028446420" target="_blank" style="background: var(--orange); color: var(--bg-void);">▶ WhatsApp</a>
+</div>
+
+<!-- PROMO BAR -->
+<div class="promo-bar">
+  <span>⚡ ENTREGA EN 20 MIN</span>
+  <span>•</span>
+  <span>🔥 ATENCIÓN 24/7</span>
+  <span>•</span>
+  <span>💳 NEQUI · DAVIPLATA · BRE-B</span>
+  <span>•</span>
+  <span>🇨🇴 BOGOTÁ, COLOMBIA</span>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div>
+      <div class="hero-tag">Sistema en línea // Bogotá D.C.</div>
+      <h1>
+        El nuevo nivel
+        <span class="glitch" data-text="GAMING">GAMING</span>
+        en Colombia
+      </h1>
+      <p class="hero-subtitle">
+        Juegos digitales <strong>PS4 y PS5</strong>, cuentas primarias, secundarias y membresías PlayStation. Entrega instantánea, precios brutales, atención 24/7.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-num" data-count="20">20<small>min</small></div>
+          <div class="stat-label">Entrega</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">24/7</div>
+          <div class="stat-label">Soporte</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" data-count="100">100<small>%</small></div>
+          <div class="stat-label">Digital</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" data-count="500">500<small>+</small></div>
+          <div class="stat-label">Ventas</div>
+        </div>
+      </div>
+      <div class="hero-btns">
+        <a href="catalogo.html" class="btn btn-primary"><span>▶ Ver catálogo</span></a>
+        <a href="https://wa.me/573028446420?text=Hola!%20Quiero%20ver%20el%20catálogo%20de%20juegos%20😎" target="_blank" class="btn btn-secondary">💬 Chatear ahora</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="holo-card holo-card-1">
+        <div class="holo-corner tl"></div><div class="holo-corner tr"></div>
+        <div class="holo-corner bl"></div><div class="holo-corner br"></div>
+        <div class="holo-img holo-img-1" style="background-image: url('https://acdn-us.mitiendanube.com/stores/003/219/086/products/11-e2712b0fb427e688c317753074056786-640-0.webp'); background-size: cover; background-position: center;"></div>
+        <div class="holo-meta"><span class="holo-tag">PS5</span><span class="holo-tag cyan">Primaria</span></div>
+        <div class="holo-title">God of War Ragnarök</div>
+        <div class="holo-price">$65.000</div>
+      </div>
+      <div class="holo-card holo-card-2">
+        <div class="holo-corner tl"></div><div class="holo-corner tr"></div>
+        <div class="holo-corner bl"></div><div class="holo-corner br"></div>
+        <div class="holo-img holo-img-2" style="background-image: url('https://acdn-us.mitiendanube.com/stores/003/219/086/products/dirtrealypsn-min-614780f8049f96aa9a17482796837518-640-0.webp'); background-size: cover; background-position: center;"></div>
+        <div class="holo-meta"><span class="holo-tag">PS5</span><span class="holo-tag cyan">Primaria</span></div>
+        <div class="holo-title">Spider-Man 2</div>
+        <div class="holo-price">$70.000</div>
+      </div>
+      <div class="holo-card holo-card-3">
+        <div class="holo-corner tl"></div><div class="holo-corner tr"></div>
+        <div class="holo-corner bl"></div><div class="holo-corner br"></div>
+        <div class="holo-img holo-img-3" style="background-image: url('https://acdn-us.mitiendanube.com/stores/003/219/086/products/diseno-sin-titulo-2-2-020ee3f1b8b5e5d76017482842979916-640-0.webp'); background-size: cover; background-position: center;"></div>
+        <div class="holo-meta"><span class="holo-tag purple">PS Plus</span><span class="holo-tag">Membresía</span></div>
+        <div class="holo-title">Hogwarts Legacy</div>
+        <div class="holo-price">$45.000</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR MARQUEE -->
+<div class="marquee">
+  <div class="marquee-inner">
+    <div class="marquee-item"><span>⚡</span> ENTREGA 20 MIN</div>
+    <div class="marquee-divider">◆</div>
+    <div class="marquee-item"><span>🎮</span> PS4 + PS5</div>
+    <div class="marquee-divider">◆</div>
+    <div class="marquee-item"><span>🔒</span> 100% SEGURO</div>
+    <div class="marquee-divider">◆</div>
+    <div class="marquee-item"><span>💬</span> SOPORTE 24/7</div>
+    <div class="marquee-divider">◆</div>
+    <div class="marquee-item"><span>💳</span> NEQUI / DAVIPLATA / BRE-B</div>
+    <div class="marquee-divider">◆</div>
+    <div class="marquee-item"><span>🇨🇴</span> BOGOTÁ COLOMBIA</div>
+    <div class="marquee-divider">◆</div>
+    <div class="marquee-item"><span>🏆</span> CUENTAS PRIMARIAS</div>
+    <div class="marquee-divider">◆</div>
+    <div class="marquee-item"><span>⭐</span> +500 CLIENTES FELICES</div>
+    <div class="marquee-divider">◆</div>
+    <!-- repeat -->
+    <div class="marquee-item"><span>⚡</span> ENTREGA 20 MIN</div>
+    <div class="marquee-divider">◆</div>
+    <div class="marquee-item"><span>🎮</span> PS4 + PS5</div>
+    <div class="marquee-divider">◆</div>
+    <div class="marquee-item"><span>🔒</span> 100% SEGURO</div>
+    <div class="marquee-divider">◆</div>
+    <div class="marquee-item"><span>💬</span> SOPORTE 24/7</div>
+    <div class="marquee-divider">◆</div>
+    <div class="marquee-item"><span>💳</span> NEQUI / DAVIPLATA / BRE-B</div>
+    <div class="marquee-divider">◆</div>
+    <div class="marquee-item"><span>🇨🇴</span> BOGOTÁ COLOMBIA</div>
+    <div class="marquee-divider">◆</div>
+    <div class="marquee-item"><span>🏆</span> CUENTAS PRIMARIAS</div>
+    <div class="marquee-divider">◆</div>
+    <div class="marquee-item"><span>⭐</span> +500 CLIENTES FELICES</div>
+    <div class="marquee-divider">◆</div>
+  </div>
+</div>
+
+<!-- WHY US / FEATURES -->
+<section class="features-section section-wrap reveal">
+  <div class="section-header">
+    <div class="section-tag">// 01 // Por qué Colombia Gaming Hub //</div>
+    <h2 class="section-title">Más rápido. <span>Más seguro.</span></h2>
+    <p class="section-subtitle">Somos la tienda digital de juegos más confiable de Colombia. Entrega real, no promesas.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">⚡</div>
+      <div class="feature-title">Entrega en 20 min</div>
+      <div class="feature-text">Apenas confirmes el pago, te enviamos los datos de acceso. Sin esperas, sin enredos.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔒</div>
+      <div class="feature-title">Cuentas originales</div>
+      <div class="feature-text">Todos los juegos provienen de cuentas legítimas de PSN. Descarga directamente desde la PlayStation Store.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💬</div>
+      <div class="feature-title">Soporte 24/7</div>
+      <div class="feature-text">Atención automatizada en WhatsApp todo el día. Si necesitas ayuda, te respondemos al instante.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💰</div>
+      <div class="feature-title">Mejores precios</div>
+      <div class="feature-text">Precios fijos sin sorpresas. Pagas con Nequi, Daviplata, transferencia o Bre-B según prefieras.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CATALOG -->
+<section class="section-wrap" id="catalogo">
+  <div class="section-header reveal">
+    <div class="section-tag">// 02 // Catálogo digital //</div>
+    <h2 class="section-title">Nuestros <span>Juegos</span></h2>
+    <p class="section-subtitle">Filtra por consola, tipo de cuenta o busca tu título favorito.</p>
+  </div>
+
+  <!-- COUNTDOWN OFFER -->
+  <div class="countdown-banner reveal">
+    <div class="countdown-info">
+      <div class="countdown-label">▶ Oferta Flash // Esta semana</div>
+      <div class="countdown-title"><span>15% OFF</span> en juegos PS5 seleccionados</div>
+    </div>
+    <div class="countdown-timer">
+      <div class="timer-block"><div class="timer-num" id="t-d">00</div><div class="timer-label">Días</div></div>
+      <div class="timer-block"><div class="timer-num" id="t-h">00</div><div class="timer-label">Horas</div></div>
+      <div class="timer-block"><div class="timer-num" id="t-m">00</div><div class="timer-label">Min</div></div>
+      <div class="timer-block"><div class="timer-num" id="t-s">00</div><div class="timer-label">Seg</div></div>
+    </div>
+  </div>
+
+  <div class="filters reveal">
+    <button class="filter-btn active" data-filter="todos"><span class="filter-icon">▶</span>Todos</button>
+    <button class="filter-btn" data-filter="PS5"><span class="filter-icon">🎮</span>PS5</button>
+    <button class="filter-btn" data-filter="PS4"><span class="filter-icon">🎮</span>PS4</button>
+    <button class="filter-btn" data-filter="Primaria"><span class="filter-icon">⭐</span>Primaria</button>
+    <button class="filter-btn" data-filter="Secundaria"><span class="filter-icon">◇</span>Secundaria</button>
+    <button class="filter-btn" data-filter="Membresía"><span class="filter-icon">⚡</span>Membresías</button>
+    <div class="search-box">
+      <span class="search-icon">⌕</span>
+      <input type="text" class="search-input" placeholder="Buscar juego..." id="searchInput">
+    </div>
+  </div>
+
+  <div class="product-count reveal" id="productCount"></div>
+  <div class="products-grid reveal" id="productsGrid"></div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section section-wrap" id="proceso">
+  <div class="section-header reveal">
+    <div class="section-tag">// 03 // Proceso de compra //</div>
+    <h2 class="section-title">Compra en <span>4 pasos</span></h2>
+    <p class="section-subtitle">Más fácil imposible. Todo desde tu celular en menos de 30 minutos.</p>
+  </div>
+  <div class="timeline reveal">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-title">Elige tu juego</div>
+      <div class="step-desc">Navega el catálogo y elige el juego que quieres. Filtra por PS4, PS5 o membresías.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-title">Click en WhatsApp</div>
+      <div class="step-desc">Al dar clic en "Comprar", se abre WhatsApp con tu pedido listo. Solo confirma.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-title">Realiza el pago</div>
+      <div class="step-desc">Paga con Nequi, Daviplata, transferencia o Bre-B. Envía el comprobante.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-title">Recibe y juega</div>
+      <div class="step-desc">Te enviamos los datos de acceso en 20 min a 1 hora. ¡A jugar!</div>
+    </div>
+  </div>
+</section>
+
+<!-- PAYMENTS -->
+<section class="section-wrap" id="pagos">
+  <div class="section-header reveal">
+    <div class="section-tag">// 04 // Métodos de pago //</div>
+    <h2 class="section-title">Paga <span>como prefieras</span></h2>
+    <p class="section-subtitle">Aceptamos los métodos de pago digitales más usados en Colombia.</p>
+  </div>
+  <div class="payments-grid reveal">
+    <div class="payment-card">
+      <div class="payment-icon">📱</div>
+      <div class="payment-name">Nequi</div>
+      <div class="payment-desc">Transfiere desde tu app</div>
+    </div>
+    <div class="payment-card">
+      <div class="payment-icon">💰</div>
+      <div class="payment-name">Daviplata</div>
+      <div class="payment-desc">Rápido y seguro</div>
+    </div>
+    <div class="payment-card">
+      <div class="payment-icon">🏦</div>
+      <div class="payment-name">Transferencia</div>
+      <div class="payment-desc">Bancaria nacional</div>
+    </div>
+    <div class="payment-card">
+      <div class="payment-icon">⚡</div>
+      <div class="payment-name">Bre-B</div>
+      <div class="payment-desc">Pago instantáneo</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section-wrap" id="opiniones">
+  <div class="section-header reveal">
+    <div class="section-tag">// 05 // Testimonios //</div>
+    <h2 class="section-title">Lo que dicen <span>nuestros gamers</span></h2>
+    <p class="section-subtitle">Más de 500 clientes felices en Bogotá y toda Colombia.</p>
+  </div>
+  <div class="testimonials-grid reveal">
+    <div class="testimonial-card">
+      <div class="test-header">
+        <div class="test-avatar" style="background: linear-gradient(135deg, #ff8c1a, #ff6600);">JC</div>
+        <div>
+          <div class="test-name">Juan Camilo</div>
+          <div class="test-meta">Bogotá · Verificado</div>
+          <div class="test-stars">★★★★★</div>
+        </div>
+      </div>
+      <div class="test-bubble">Compré FIFA y me llegó en 15 min. Brutal el servicio, súper recomendado para los que quieren jugar ya. 💯</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="test-header">
+        <div class="test-avatar" style="background: linear-gradient(135deg, #00f0ff, #0099cc);">VM</div>
+        <div>
+          <div class="test-name">Valentina M.</div>
+          <div class="test-meta">Medellín · Verificado</div>
+          <div class="test-stars">★★★★★</div>
+        </div>
+      </div>
+      <div class="test-bubble">Llevaba meses buscando una tienda confiable. Compré la membresía PS Plus y me explicaron todo súper claro. Mil gracias 🎮</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="test-header">
+        <div class="test-avatar" style="background: linear-gradient(135deg, #9d4edd, #6a0dad);">DR</div>
+        <div>
+          <div class="test-name">Diego Rojas</div>
+          <div class="test-meta">Cali · Verificado</div>
+          <div class="test-stars">★★★★★</div>
+        </div>
+      </div>
+      <div class="test-bubble">Compré Spider-Man 2 cuenta primaria, todo perfecto. Las instrucciones súper claras. Volveré por más juegos seguro.</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="test-header">
+        <div class="test-avatar" style="background: linear-gradient(135deg, #ff8c1a, #ff00aa);">AS</div>
+        <div>
+          <div class="test-name">Andrés S.</div>
+          <div class="test-meta">Bogotá · Verificado</div>
+          <div class="test-stars">★★★★★</div>
+        </div>
+      </div>
+      <div class="test-bubble">Atendieron a la 1 AM cuando otros sitios no respondían ni en horario laboral 🤣 Compra rápida y juego funciona perfecto.</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="test-header">
+        <div class="test-avatar" style="background: linear-gradient(135deg, #25D366, #128c7e);">LF</div>
+        <div>
+          <div class="test-name">Laura Fernández</div>
+          <div class="test-meta">Barranquilla · Verificado</div>
+          <div class="test-stars">★★★★★</div>
+        </div>
+      </div>
+      <div class="test-bubble">Le compré Hogwarts Legacy a mi novio para su cumpleaños. Llegó super rápido y el regalo fue un éxito 💖</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="test-header">
+        <div class="test-avatar" style="background: linear-gradient(135deg, #00f0ff, #ff8c1a);">CM</div>
+        <div>
+          <div class="test-name">Carlos M.</div>
+          <div class="test-meta">Bucaramanga · Verificado</div>
+          <div class="test-stars">★★★★★</div>
+        </div>
+      </div>
+      <div class="test-bubble">Mejor relación calidad/precio que he encontrado. Pagué por Bre-B y en 25 min ya estaba descargando. 10/10</div>
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<section class="guarantee-section section-wrap" id="garantia">
+  <div class="section-header reveal">
+    <div class="section-tag">// 06 // Garantía //</div>
+    <h2 class="section-title">Tu compra <span>protegida</span></h2>
+    <p class="section-subtitle">Reglas claras para que tu experiencia sea perfecta.</p>
+  </div>
+  <div class="guarantee-grid reveal">
+    <div class="guarantee-card">
+      <div class="guarantee-icon">🔐</div>
+      <div class="guarantee-title">Uso exclusivo</div>
+      <div class="guarantee-text">El juego funciona solo en TU consola registrada. No compartas la cuenta con otras consolas para evitar problemas técnicos.</div>
+    </div>
+    <div class="guarantee-card">
+      <div class="guarantee-icon">🔄</div>
+      <div class="guarantee-title">Cambios disponibles</div>
+      <div class="guarantee-text">Los cambios se evalúan caso por caso. Si hay diferencia de precio entre el juego actual y el nuevo, esta debe ser pagada.</div>
+    </div>
+    <div class="guarantee-card">
+      <div class="guarantee-icon">⚠️</div>
+      <div class="guarantee-title">Sin reembolsos por mal uso</div>
+      <div class="guarantee-text">Si no sigues las instrucciones de configuración, no aplica reembolso. Te explicamos todo paso a paso antes de comprar.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section-wrap" id="faq">
+  <div class="section-header reveal">
+    <div class="section-tag">// 07 // Preguntas frecuentes //</div>
+    <h2 class="section-title">Resolvemos tus <span>dudas</span></h2>
+    <p class="section-subtitle">Si tu pregunta no está aquí, escríbenos por WhatsApp.</p>
+  </div>
+  <div class="faq-section reveal">
+    <div class="faq-list" id="faqList">
+      <div class="faq-item">
+        <div class="faq-question">¿Cuánto demora la entrega?<span class="faq-arrow">+</span></div>
+        <div class="faq-answer">La entrega es 100% digital y tarda entre 20 minutos y 1 hora después de que confirmas tu pago. Atendemos las 24 horas del día, todos los días del año.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">¿Qué diferencia hay entre cuenta primaria y secundaria?<span class="faq-arrow">+</span></div>
+        <div class="faq-answer">La cuenta <strong>primaria</strong> te permite jugar con cualquier usuario de tu consola, incluso sin internet. La cuenta <strong>secundaria</strong> solo permite jugar al usuario que inicia sesión con esa cuenta de PlayStation y requiere conexión. Las primarias son más exclusivas y tienen un precio más alto.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">¿Los juegos son originales?<span class="faq-arrow">+</span></div>
+        <div class="faq-answer">Sí, 100%. Son cuentas de PlayStation Network (PSN) con licencias originales de Sony. Todos los juegos son completamente legítimos y descargables directamente desde la PlayStation Store.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">¿Puedo usar la cuenta en otra consola?<span class="faq-arrow">+</span></div>
+        <div class="faq-answer">No. El juego está configurado para funcionar en una sola consola — la que registramos al momento de la entrega. Usarlo en otra consola desactiva la licencia y pierdes acceso al juego, sin derecho a reembolso.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">¿Cómo hago el pago?<span class="faq-arrow">+</span></div>
+        <div class="faq-answer">Aceptamos <strong>Nequi, Daviplata, transferencia bancaria y Bre-B</strong>. Una vez hagas el pago, envíanos el comprobante por WhatsApp y procesamos tu pedido inmediatamente.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">¿Y si el juego no funciona?<span class="faq-arrow">+</span></div>
+        <div class="faq-answer">Si seguiste las instrucciones correctamente y el juego presenta fallas técnicas reales, evaluamos el caso y buscamos una solución (cambio del juego o reactivación). Escríbenos inmediatamente por WhatsApp con capturas del problema.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">¿Puedo pedir un juego que no está en el catálogo?<span class="faq-arrow">+</span></div>
+        <div class="faq-answer">¡Claro! Escríbenos por WhatsApp y consultamos disponibilidad con el proveedor. Tenemos acceso a casi todos los juegos del catálogo PSN.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">¿Las membresías PS Plus funcionan en Colombia?<span class="faq-arrow">+</span></div>
+        <div class="faq-answer">Sí. Activamos membresías de la región LATAM directamente en tu cuenta de PSN. Te explicamos paso a paso cómo redimir tu código.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section reveal">
+  <div class="cta-inner">
+    <h2 class="cta-title">¿Listo para <span>jugar?</span></h2>
+    <p class="cta-text">Escoge tu juego, paga con tu método favorito y empieza a jugar en menos de una hora. Atención al instante por WhatsApp.</p>
+    <a href="https://wa.me/573028446420?text=Hola!%20Quiero%20comprar%20un%20juego%20de%20PlayStation%20😎" target="_blank" class="btn btn-primary"><span>▶ Hablar por WhatsApp</span></a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">
+          <div class="nav-logo-circle"><img src="./logo-cgh.png" alt="Colombia Gaming Hub"></div>
+          <div class="nav-brand">
+            <span>COLOMBIA GAMING HUB</span>
+            <span class="accent">// PSN STORE //</span>
+          </div>
+        </a>
+        <p>Tu tienda de confianza para juegos digitales de PlayStation en Colombia. Entrega rápida, precio justo y atención 24/7.</p>
+        <div class="social-links">
+          <a href="https://www.instagram.com/colombiagaminghub/" target="_blank" class="social-link" aria-label="Instagram">📸</a>
+          <a href="https://web.facebook.com/profile.php?id=61568440990404" target="_blank" class="social-link" aria-label="Facebook">📘</a>
+          <a href="https://wa.me/573028446420" target="_blank" class="social-link" aria-label="WhatsApp">💬</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">Productos</div>
+        <ul class="footer-links">
+          <li><a href="catalogo.html">▸ Juegos PS5</a></li>
+          <li><a href="catalogo.html">▸ Juegos PS4</a></li>
+          <li><a href="catalogo.html">▸ Cuentas Primarias</a></li>
+          <li><a href="catalogo.html">▸ Cuentas Secundarias</a></li>
+          <li><a href="catalogo.html">▸ PlayStation Plus</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">Información</div>
+        <ul class="footer-links">
+          <li><a href="#proceso">▸ ¿Cómo funciona?</a></li>
+          <li><a href="#pagos">▸ Métodos de pago</a></li>
+          <li><a href="#garantia">▸ Garantía</a></li>
+          <li><a href="#faq">▸ FAQ</a></li>
+          <li><a href="#opiniones">▸ Testimonios</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">Contacto</div>
+        <ul class="footer-links">
+          <li><a href="https://wa.me/573028446420" target="_blank">▸ WhatsApp</a></li>
+          <li><a href="https://www.instagram.com/colombiagaminghub/" target="_blank">▸ Instagram</a></li>
+          <li><a href="https://web.facebook.com/profile.php?id=61568440990404" target="_blank">▸ Facebook</a></li>
+          <li><a href="#">▸ Bogotá, Colombia</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Colombia Gaming Hub · Todos los derechos reservados</div>
+      <div class="footer-copy">Bogotá, Colombia 🇨🇴 · Hecho con ⚡</div>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<div class="wa-float">
+  <a href="https://wa.me/573028446420?text=Hola!%20Quiero%20comprar%20un%20juego%20de%20PlayStation%20😎" target="_blank" class="wa-btn" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+    </svg>
+  </a>
+</div>
+
+<!-- MOBILE STICKY BAR -->
+<div class="mobile-bar">
+  <a href="catalogo.html" class="mobile-bar-cat">▶ Catálogo</a>
+  <a href="https://wa.me/573028446420?text=Hola!%20Quiero%20comprar%20un%20juego%20🎮" target="_blank" class="mobile-bar-wa">💬 WhatsApp</a>
+</div>
+
+<div class="variant-modal" id="variantModal">
+  <div class="variant-modal-card">
+    <div class="variant-modal-head">
+      <div class="variant-modal-title" id="variantModalTitle">Selecciona variante</div>
+      <button class="variant-close" id="variantCloseBtn" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="variant-modal-body">
+      <img id="variantImage" class="variant-image" src="" alt="Portada del juego">
+      <select id="variantSelect" class="variant-select"></select>
+      <div class="variant-meta" id="variantMeta"></div>
+      <div class="variant-price" id="variantPrice"></div>
+      <a id="variantWhatsappBtn" href="#" target="_blank" class="btn-buy product-action-btn" rel="noopener">
+        Comprar por WhatsApp
+      </a>
+    </div>
+  </div>
+</div>
+
+<script src="./productos.js"></script>
+<script>
+// ============================================
+// PRODUCTS DATA
+// ============================================
+// Para agregar/editar productos, modifica este array
+// "precio" = precio del PROVEEDOR (la web suma $10.000 automáticamente)
+// DATA SOURCE PROTEGIDA
+const productos = Array.isArray(window.PRODUCTOS_DATA) ? window.PRODUCTOS_DATA : [];
+
+// CONFIG
+const GANANCIA = 10000;
+const WA = "573028446420";
+
+// ============================================
+// HELPER: Format
+// ============================================
+function formatPrice(n) {
+  return "$" + n.toLocaleString("es-CO");
+}
+
+function decodeHtmlEntities(text) {
+  const s = String(text || "");
+  return s
+    .replace(/&#0*39;|&#x0*27;/gi, "'")
+    .replace(/&#0*34;|&#x0*22;/gi, "\"")
+    .replace(/&#0*38;|&#x0*26;/gi, "&")
+    .replace(/&#0*60;|&#x0*3c;/gi, "<")
+    .replace(/&#0*62;|&#x0*3e;/gi, ">")
+    .replace(/&#0*39;|&apos;/gi, "'")
+    .replace(/&quot;/gi, "\"")
+    .replace(/&amp;/gi, "&")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">");
+}
+
+function cleanProductName(name) {
+  let n = decodeHtmlEntities(name).trim();
+  n = n.replace(/^comprar\s+/i, "");
+  n = n.replace(/^adquiere\s+tu\s+juego\s+digital\s+(ahora\s+)?en\s+henk\.o:\s*/i, "");
+  n = n.replace(/^juego\s+digital\s+de\s+/i, "");
+  n = n.replace(/\bjuegos?\s+digitales?\b/gi, "");
+  n = n.replace(/\bjuego\s+digital\b/gi, "");
+  n = n.replace(/\s*[|–-]\s*de\s+acci[oó]n\s+y\s+aventura\s*$/i, "");
+  n = n.replace(/\s*[|–-]\s*de\s+aventura\s*$/i, "");
+  n = n.replace(/\s*[|–-]\s*de\s+acci[oó]n\s*$/i, "");
+  n = n.replace(/\s*[|–-]\s*de\s+[a-z0-9áéíóúüñ\s]+$/i, "");
+  n = n.replace(/\s*[|–-]\s*[a-z0-9áéíóúüñ\s]*(te\s+esperan|imperdible|oferta|promoci[oó]n|descuento)[a-z0-9áéíóúüñ\s]*$/i, "");
+  n = n.replace(/\s*[|–-]\s*(edici[oó]n|version|versi[oó]n)\s+[^|–-]+$/i, "");
+  n = n.replace(/\s*[|–-]\s*compra\s+r[aá]pida\s+y\s+segura\s+en\s+henk\.o\s*$/i, "");
+  n = n.replace(/\s*[|–-]\s*compra\s+f[aá]cil\s+y\s+r[aá]pida\s*$/i, "");
+  n = n.replace(/\s*[:|–-]\s*compra\s+(f[aá]cil\s+y\s+r[aá]pida|r[aá]pida\s+y\s+segura)(\s+en\s+henk\.o)?\s*$/i, "");
+  n = n.replace(/\s*[:|–-]\s*adquiere\s+ya\s*$/i, "");
+  n = n.replace(/\s+[|–-]\s*henk\.o.*$/i, "");
+  n = n.replace(/\s*[|–-]\s*$/g, "");
+  n = n.replace(/\s+/g, " ").trim();
+  return n;
+}
+
+function getBadges(p) {
+  const variantes = p.variantes || [p];
+  const consolas = new Set(variantes.map(v => v.consola));
+  const tipos = new Set(variantes.map(v => v.tipo));
+  let b = "";
+  if (consolas.has("PS5")) b += `<span class="badge badge-ps5">PS5</span>`;
+  if (consolas.has("PS4")) b += `<span class="badge badge-ps4">PS4</span>`;
+  if (consolas.has("PSN")) b += `<span class="badge badge-membresia">PS Plus</span>`;
+  if (tipos.has("Primaria")) b += `<span class="badge badge-primary">Primaria</span>`;
+  if (tipos.has("Secundaria")) b += `<span class="badge badge-secondary">Secundaria</span>`;
+  if (tipos.has("Membresía")) b += `<span class="badge badge-membresia">Membresía</span>`;
+  if (p.hot) b += `<span class="badge badge-hot">🔥 Hot</span>`;
+  if (p.isnew) b += `<span class="badge badge-new">⚡ NEW</span>`;
+  return b;
+}
+
+function getCondicionText(p) {
+  const variantes = p.variantes || [p];
+  const resumen = variantes
+    .map(v => `${v.consola} ${v.tipo}: ${formatPrice(v.precio + GANANCIA)}`)
+    .join(" · ");
+  return `Variantes: ${resumen}`;
+}
+
+function buildWaMsg(p) {
+  const variantes = p.variantes || [p];
+  const variantesText = variantes
+    .map(v => `${v.consola} ${v.tipo}: ${formatPrice(v.precio + GANANCIA)} COP`)
+    .join(" | ");
+  const msg = `Hola! 👋 Quiero comprar *${p.nombre}*. Variantes disponibles: ${variantesText}. ¿Está disponible? 🎮`;
+  return encodeURIComponent(msg);
+}
+
+function buildWaMsgVariant(p, v) {
+  const msg = `Hola! 👋 Quiero comprar *${p.nombre}* (${v.consola} - ${v.tipo}) por ${formatPrice(v.precio + GANANCIA)} COP. ¿Está disponible? 🎮`;
+  return encodeURIComponent(msg);
+}
+
+function pickRandomItems(items, count) {
+  const arr = Array.isArray(items) ? items.slice() : [];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = arr[i];
+    arr[i] = arr[j];
+    arr[j] = tmp;
+  }
+  return arr.slice(0, Math.min(count, arr.length));
+}
+
+function getHeroMetaHtml(p, selectedVariant) {
+  const variantes = Array.isArray(p.variantes) ? p.variantes : [];
+  const consolas = new Set(variantes.map(v => v.consola));
+  let consoleTag = `<span class="holo-tag">PS4</span>`;
+  if (consolas.has("PSN")) {
+    consoleTag = `<span class="holo-tag purple">PS Plus</span>`;
+  } else if (consolas.has("PS5") && consolas.has("PS4")) {
+    consoleTag = `<span class="holo-tag">PS4/PS5</span>`;
+  } else if (consolas.has("PS5")) {
+    consoleTag = `<span class="holo-tag">PS5</span>`;
+  }
+
+  const tipo = (selectedVariant && selectedVariant.tipo) || "";
+  const typeClass = tipo === "Primaria" ? "holo-tag cyan" : (tipo === "Membresía" ? "holo-tag" : "holo-tag");
+  const typeText = tipo || "Secundaria";
+  const typeTag = `<span class="${typeClass}">${typeText}</span>`;
+  return consoleTag + typeTag;
+}
+
+function updateHeroCardsRandom() {
+  const cards = Array.from(document.querySelectorAll(".hero-visual .holo-card"));
+  if (!cards.length) return;
+
+  const grouped = groupProducts(productos).filter(p =>
+    Array.isArray(p.variantes) && p.variantes.some(v => Number.isFinite(v.precio))
+  );
+  if (!grouped.length) return;
+
+  const selected = pickRandomItems(grouped, cards.length);
+  cards.forEach((card, i) => {
+    const p = selected[i];
+    if (!p) return;
+
+    const variantes = (p.variantes || []).filter(v => Number.isFinite(v.precio));
+    if (!variantes.length) return;
+    const cheapest = variantes.reduce((min, v) => v.precio < min.precio ? v : min, variantes[0]);
+
+    const fallbackByConsole = (cheapest.consola || "").includes("PS5")
+      ? "https://acdn-us.mitiendanube.com/stores/003/219/086/products/11-e2712b0fb427e688c317753074056786-640-0.webp"
+      : "https://acdn-us.mitiendanube.com/stores/003/219/086/products/dirtrealypsn-min-614780f8049f96aa9a17482796837518-640-0.webp";
+    const safeImg = (p.img && typeof p.img === "string" && !p.img.includes("via.placeholder.com"))
+      ? p.img
+      : fallbackByConsole;
+
+    const imgEl = card.querySelector(".holo-img");
+    const titleEl = card.querySelector(".holo-title");
+    const priceEl = card.querySelector(".holo-price");
+    const metaEl = card.querySelector(".holo-meta");
+    if (imgEl) imgEl.style.backgroundImage = `url('${safeImg}')`;
+    if (titleEl) titleEl.textContent = p.nombre;
+    if (priceEl) priceEl.textContent = formatPrice(cheapest.precio + GANANCIA);
+    if (metaEl) metaEl.innerHTML = getHeroMetaHtml(p, cheapest);
+  });
+}
+
+function groupProducts(lista) {
+  const map = new Map();
+  lista.forEach(item => {
+    const cleanedName = cleanProductName(item.nombre);
+    const key = (item.slug && String(item.slug).trim()) || `${cleanedName}__${item.img}`;
+    if (!map.has(key)) {
+      map.set(key, {
+        id: item.id,
+        slug: item.slug || "",
+        nombre: cleanedName,
+        img: item.img,
+        hot: !!item.hot,
+        isnew: !!item.isnew,
+        variantes: []
+      });
+    }
+    const current = map.get(key);
+    const currentIsPlaceholder = !current.img || current.img.includes("via.placeholder.com");
+    const incomingIsReal = item.img && !item.img.includes("via.placeholder.com");
+    if (incomingIsReal && currentIsPlaceholder) {
+      current.img = item.img;
+    }
+    current.variantes.push({
+      consola: item.consola,
+      tipo: item.tipo,
+      precio: item.precio
+    });
+  });
+  return [...map.values()];
+}
+
+// ============================================
+// RENDER PRODUCTS
+// ============================================
+function renderProducts(lista) {
+  const grid = document.getElementById("productsGrid");
+  const counter = document.getElementById("productCount");
+  // Ensure catalog is visible even if IntersectionObserver does not trigger.
+  grid.classList.add("visible");
+  counter.classList.add("visible");
+  const grouped = groupProducts(lista);
+  const totalGrouped = groupProducts(productos).length;
+  const isCatalogPage = window.location.pathname.toLowerCase().includes("catalogo.html");
+  const visibleGrouped = isCatalogPage ? grouped : grouped.slice(0, 12);
+
+  counter.innerHTML = `Mostrando <span>${visibleGrouped.length}</span> de <span>${grouped.length}</span> productos`;
+
+  if (!visibleGrouped.length) {
+    grid.innerHTML = `<div class="empty-state"><div class="empty-state-icon">⊘</div><div class="empty-state-text">Sin resultados</div></div>`;
+    return;
+  }
+
+  const cards = [];
+  window._lastGroupedProducts = visibleGrouped;
+  visibleGrouped.forEach((p, idx) => {
+    try {
+      const variantes = Array.isArray(p.variantes) ? p.variantes.filter(v => Number.isFinite(v.precio)) : [];
+      if (!variantes.length) return;
+      const consolas = [...new Set(variantes.map(v => v.consola))].join(" / ");
+      const tipos = [...new Set(variantes.map(v => v.tipo))].join(" / ");
+      const precioFinal = Math.min(...variantes.map(v => v.precio + GANANCIA));
+      const fallbackByConsole = consolas.includes("PS5")
+        ? "https://image.api.playstation.com/vulcan/ap/rnd/202207/1210/4xJ8XB3bi888QTLZYdl7Oi0s.png"
+        : "https://image.api.playstation.com/vulcan/img/rnd/202010/2618/h2K7Zg0MMkjqeRKURmWlAo3K.png";
+      const safeImg = (p.img && typeof p.img === "string" && !p.img.includes("via.placeholder.com"))
+        ? p.img
+        : fallbackByConsole;
+      cards.push(`
+      <article class="product-card">
+        <div class="product-img-wrap">
+          <div class="product-badges">${getBadges(p)}</div>
+          <div class="product-img" style="background-image: url('${safeImg}'); background-color: #1a1a2e;"></div>
+          <div class="product-img-overlay"></div>
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">${p.nombre}</h3>
+          <div class="product-meta">${consolas} · ${tipos}</div>
+          <div class="product-condition">${getCondicionText(p)}</div>
+          <div class="product-price-row">
+            <span class="product-price">Desde ${formatPrice(precioFinal)}</span>
+            <span class="product-delivery">⚡ 20 min</span>
+          </div>
+        </div>
+        <button type="button" class="btn-buy product-action-btn" onclick="openVariantModalByIndex(${idx})">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Ver variantes
+        </button>
+      </article>`);
+    } catch (_) {
+      // Skip malformed items instead of breaking full catalog render
+    }
+  });
+
+  const ctaVerMas = (!isCatalogPage && grouped.length > 20)
+    ? `<div class="empty-state"><a href="catalogo.html" class="btn btn-secondary"><span>Ver más juegos</span></a></div>`
+    : "";
+  grid.innerHTML = cards.join("") + ctaVerMas;
+}
+
+function openVariantModalByIndex(index) {
+  const grouped = window._lastGroupedProducts || [];
+  const p = grouped[index];
+  if (!p) return;
+
+  const modal = document.getElementById("variantModal");
+  const title = document.getElementById("variantModalTitle");
+  const image = document.getElementById("variantImage");
+  const select = document.getElementById("variantSelect");
+  const meta = document.getElementById("variantMeta");
+  const price = document.getElementById("variantPrice");
+  const waBtn = document.getElementById("variantWhatsappBtn");
+
+  const variantes = (p.variantes || []).slice().sort((a, b) => {
+    const byConsole = a.consola.localeCompare(b.consola);
+    if (byConsole !== 0) return byConsole;
+    return a.tipo.localeCompare(b.tipo);
+  });
+  if (!variantes.length) return;
+
+  title.textContent = p.nombre;
+  image.src = p.img || "https://via.placeholder.com/800x500?text=Sin+Imagen";
+  image.alt = p.nombre;
+  select.innerHTML = variantes.map((v, i) => (
+    `<option value="${i}">${v.consola} · ${v.tipo}</option>`
+  )).join("");
+
+  const paint = () => {
+    const idx = Number(select.value || 0);
+    const v = variantes[idx] || variantes[0];
+    meta.textContent = `Variante seleccionada: ${v.consola} · ${v.tipo}`;
+    price.textContent = formatPrice(v.precio + GANANCIA);
+    waBtn.href = `https://wa.me/${WA}?text=${buildWaMsgVariant(p, v)}`;
+  };
+
+  select.onchange = paint;
+  paint();
+  modal.classList.add("open");
+}
+
+function closeVariantModal() {
+  document.getElementById("variantModal").classList.remove("open");
+}
+
+// ============================================
+// FILTERS
+// ============================================
+let activeFilter = "todos";
+
+function applyFilters() {
+  const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+  let lista = productos;
+
+  if (activeFilter !== "todos") {
+    if (activeFilter === "Membresía") {
+      // Include all PS Plus memberships even with inconsistent source labels.
+      lista = lista.filter(p => {
+        const nombre = String(p.nombre || "").toLowerCase();
+        const consola = String(p.consola || "").toLowerCase();
+        const tipo = String(p.tipo || "").toLowerCase();
+        return tipo.includes("membres") || consola === "psn" || nombre.includes("ps plus");
+      });
+    } else {
+      lista = lista.filter(p => p.consola === activeFilter || p.tipo === activeFilter);
+    }
+  }
+  if (q) {
+    lista = lista.filter(p =>
+      p.nombre.toLowerCase().includes(q) ||
+      p.consola.toLowerCase().includes(q) ||
+      p.tipo.toLowerCase().includes(q)
+    );
+  }
+  renderProducts(lista);
+}
+
+document.querySelectorAll(".filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeFilter = btn.dataset.filter;
+    applyFilters();
+  });
+});
+
+document.getElementById("searchInput").addEventListener("input", applyFilters);
+
+// ============================================
+// FAQ
+// ============================================
+document.querySelectorAll(".faq-item").forEach(item => {
+  const q = item.querySelector(".faq-question");
+  q.addEventListener("click", () => {
+    const wasOpen = item.classList.contains("open");
+    document.querySelectorAll(".faq-item").forEach(i => i.classList.remove("open"));
+    if (!wasOpen) item.classList.add("open");
+  });
+});
+
+// ============================================
+// COUNTDOWN TIMER
+// ============================================
+function tickCountdown() {
+  // Set deadline: end of current week (Sunday 23:59:59)
+  const now = new Date();
+  const deadline = new Date(now);
+  const daysUntilSunday = (7 - now.getDay()) % 7;
+  deadline.setDate(now.getDate() + (daysUntilSunday || 7));
+  deadline.setHours(23, 59, 59, 0);
+
+  const diff = deadline - now;
+  if (diff <= 0) return;
+
+  const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const m = Math.floor((diff / (1000 * 60)) % 60);
+  const s = Math.floor((diff / 1000) % 60);
+
+  const pad = n => String(n).padStart(2, "0");
+  document.getElementById("t-d").textContent = pad(d);
+  document.getElementById("t-h").textContent = pad(h);
+  document.getElementById("t-m").textContent = pad(m);
+  document.getElementById("t-s").textContent = pad(s);
+}
+tickCountdown();
+setInterval(tickCountdown, 1000);
+
+// ============================================
+// SCROLL REVEALS
+// ============================================
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add("visible");
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+// ============================================
+// NAV SCROLL
+// ============================================
+const nav = document.getElementById("nav");
+window.addEventListener("scroll", () => {
+  nav.classList.toggle("scrolled", window.scrollY > 30);
+});
+
+// Mobile burger
+const burger = document.getElementById("navBurger");
+const navMobile = document.getElementById("navMobile");
+burger.addEventListener("click", () => {
+  navMobile.classList.toggle("open");
+});
+document.querySelectorAll(".nav-mobile a").forEach(a => {
+  a.addEventListener("click", () => navMobile.classList.remove("open"));
+});
+
+// Smooth scroll for nav links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = a.getAttribute('href');
+    if (target === '#') return;
+    const el = document.querySelector(target);
+    if (el) {
+      e.preventDefault();
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// ============================================
+// PARTICLES
+// ============================================
+function spawnParticle() {
+  const p = document.createElement("div");
+  p.className = "particle";
+  p.style.left = Math.random() * 100 + "vw";
+  p.style.animationDuration = (8 + Math.random() * 12) + "s";
+  p.style.opacity = 0.3 + Math.random() * 0.5;
+  if (Math.random() > 0.7) p.style.background = "var(--cyan)", p.style.boxShadow = "0 0 6px var(--cyan)";
+  document.getElementById("particles").appendChild(p);
+  setTimeout(() => p.remove(), 20000);
+}
+setInterval(spawnParticle, 600);
+
+// ============================================
+// LOADER
+// ============================================
+function hideLoader() {
+  const loader = document.getElementById("loader");
+  if (loader) loader.classList.add("done");
+}
+
+// Do not wait for all remote images; hide quickly so catalog is visible.
+document.addEventListener("DOMContentLoaded", () => {
+  setTimeout(hideLoader, 900);
+});
+window.addEventListener("load", () => {
+  setTimeout(hideLoader, 300);
+});
+setTimeout(hideLoader, 2500);
+
+// ============================================
+// INIT
+// ============================================
+document.getElementById("variantCloseBtn").addEventListener("click", closeVariantModal);
+document.getElementById("variantModal").addEventListener("click", (e) => {
+  if (e.target.id === "variantModal") closeVariantModal();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeVariantModal();
+});
+
+document.getElementById("searchInput").value = "";
+activeFilter = "todos";
+document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+const defaultBtn = document.querySelector('.filter-btn[data-filter="todos"]');
+if (defaultBtn) defaultBtn.classList.add("active");
+updateHeroCardsRandom();
+applyFilters();
+</script>
+</body>
+</html>
